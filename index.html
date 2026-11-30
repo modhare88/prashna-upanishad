@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praśna Upaniṣad — Mantra by Mantra</title>
+<style>:root{
+  --paper:#faf6ee; --ink:#2b241c; --muted:#6f6355;
+  --accent:#9a3b1e; --accent-soft:#f5e7d2; --card:#fffdf8;
+  --border:#e5d9c3; --gold:#a8791f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman','Noto Serif Devanagari','Tiro Devanagari Sanskrit',serif;
+  line-height:1.7;font-size:17px}
+.deva{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari','Noto Serif Devanagari','Kokila','Mangal',serif}
+.wrap{max-width:780px;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+a{color:var(--accent)}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);margin-bottom:1.2rem}
+.apphead a.brand{text-decoration:none;color:var(--ink);font-weight:bold;font-size:1.1rem}
+.apphead a.brand span{color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;
+  font-size:.95rem;margin-bottom:.6rem}
+.topbar .crumb{color:var(--muted);text-decoration:none}
+.topbar .crumb:hover{color:var(--accent)}
+.topbar .here{font-weight:bold}
+.speaker{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:20px;padding:.25rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.verse-block{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.75rem 1.5rem;text-align:center;margin:1.5rem 0;box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.verse-deva{font-size:1.65rem;line-height:2.1;color:var(--ink)}
+.verse-iast{font-style:italic;color:var(--muted);margin-top:.9rem;line-height:1.9}
+.verse-trans{margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--border);
+  font-size:1.05rem;text-align:left}
+.verse-vigraha{margin-top:.9rem;padding:.8rem 1rem;background:#f7f1e3;border-radius:8px;text-align:left}
+.verse-vigraha .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+.verse-vigraha .deva{font-size:1.15rem;line-height:2}
+.vig-iast{font-style:italic;color:var(--muted);font-size:.9rem;margin-top:.3rem}
+.trans-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.2rem}
+.lang-mr{margin-top:.7rem}
+.pair-mr{display:block;margin-top:.45rem}
+body[data-lang="en"] .lang-mr{display:none}
+body[data-lang="mr"] .lang-en{display:none}
+.langset{display:flex;gap:.25rem;background:var(--accent-soft);border-radius:20px;padding:.2rem}
+.langset button{border:0;background:transparent;border-radius:14px;padding:.25rem .7rem;
+  font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit}
+.langset button.on{background:var(--card);color:var(--accent);font-weight:bold;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:1.9rem;margin:.4rem 0 .2rem}
+h2{font-size:1.3rem;color:var(--accent);margin:2.2rem 0 .8rem;
+  padding-bottom:.3rem;border-bottom:2px solid var(--accent-soft)}
+.meta{color:var(--muted);font-size:.95rem}
+.themes{margin:0 0 1rem;padding-left:1.2rem}
+.themes li{margin:.3rem 0}
+.word{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.1rem;margin:0 0 .9rem}
+.word-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.word-deva{font-size:1.35rem;font-weight:bold;color:var(--accent)}
+.word-iast{font-style:italic;color:var(--muted)}
+.word-grammar{display:inline-block;font-size:.8rem;background:var(--accent-soft);
+  color:#7a4a12;border-radius:20px;padding:.1rem .7rem;margin:.5rem 0}
+.word-meaning{margin:.4rem 0}
+.word-form{font-size:.85rem;color:var(--muted);font-style:italic}
+.word-usage{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin-top:.7rem}
+.word-usage .deva{font-size:1.1rem}
+.usage-iast{font-style:italic;color:var(--muted);font-size:.92rem}
+.usage-meaning{font-size:.95rem}
+.commentary{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 .9rem}
+.commentary .src{font-weight:bold;color:var(--accent);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.04em}
+.ch-card{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink);
+  box-shadow:0 2px 10px rgba(120,80,30,.06)}
+.ch-card:hover{border-color:var(--accent)}
+.ch-card h3{margin:0 0 .2rem;font-size:1.4rem;color:var(--accent)}
+.ch-card .deva{font-size:1.2rem;color:var(--muted)}
+.verse-link{display:flex;gap:1rem;align-items:baseline;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;
+  margin:0 0 .7rem;text-decoration:none;color:var(--ink)}
+.verse-link:hover{border-color:var(--accent)}
+.verse-num{font-weight:bold;color:var(--accent);min-width:4.5rem;flex-shrink:0}
+.verse-first{font-size:1.05rem}
+.pagenav{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2.5rem}
+.pagenav a{display:block;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem 1rem;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{border-color:var(--accent)}
+.pagenav .lbl{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.pagenav .next{text-align:right}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.85rem;text-align:center}
+.catch{font-size:1.25rem;color:var(--accent);margin:2.2rem 0 .7rem;
+  padding-bottom:.25rem;border-bottom:2px solid var(--accent-soft)}
+.recnote{background:#f7f1e3;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;
+  padding:.7rem .9rem;margin:1rem 0;font-size:.95rem}
+.bhashya{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;margin:0 0 1rem}
+.bhashya .bhashya-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);margin-bottom:.5rem}
+.bhashya .deva{font-size:1.08rem;line-height:2}
+.chandas{font-size:.9rem;color:var(--muted)}
+table.facts,table.tbl{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.98rem}
+table.facts th,table.facts td,table.tbl th,table.tbl td{border:1px solid var(--border);
+  padding:.55rem .8rem;text-align:left;vertical-align:top;background:var(--card)}
+table.facts th{width:11rem;color:var(--accent);background:var(--accent-soft);font-weight:bold}
+table.tbl th{color:var(--accent);background:var(--accent-soft)}
+.about-card{display:block;background:#f7f1e3;border:1px solid var(--gold);border-radius:12px;
+  padding:1.2rem 1.4rem;margin:0 0 1rem;text-decoration:none;color:var(--ink)}
+.about-card:hover{border-color:var(--accent)}
+.about-card h3{margin:0 0 .3rem;color:var(--accent);font-size:1.25rem}
+@media (max-width:600px){ .verse-deva{font-size:1.35rem} h1{font-size:1.5rem} }
+@media print{ .apphead,.pagenav{display:none} }
+.jayjay{text-align:center;color:var(--accent);font-size:1.2rem;letter-spacing:.02em;margin:.2rem 0 1.1rem}
+.jayjay.end{margin:2rem 0 1rem}
+.goto{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.9rem 0 .4rem;font-size:.92rem;color:var(--muted)}
+.goto select,.goto input{font:inherit;font-size:.92rem;padding:.2rem .5rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink)}
+.goto input{width:4.5rem}.goto button{font:inherit;font-size:.88rem;border:0;border-radius:14px;padding:.25rem .9rem;background:var(--accent);color:#fff;cursor:pointer}
+body[data-lang="both"] .goto .bl-mr{display:inline;margin:0}body[data-lang="both"] .goto .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-num .bl-mr,body[data-lang="both"] .meta .bl-mr{display:inline;margin-top:0}
+body[data-lang="both"] .verse-num .bl-mr::before,body[data-lang="both"] .meta .bl-mr::before{content:" / ";font-weight:normal;opacity:.6}
+body[data-lang="both"] .tag .bl-mr,body[data-lang="both"] .toc a .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .tag .bl-mr::before,body[data-lang="both"] .toc a .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="both"] .verse-link .verse-num{min-width:0}
+body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
+/*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/.glance{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0}
+.glance h3{margin:.1rem 0 .4rem;font-size:1.05rem;color:var(--accent)}.glance ul{margin:.2rem 0 0;padding-left:1.2rem}.glance li{margin:.25rem 0}.glance a{color:var(--accent)}
+body[data-lang="both"] .crumb .bl-mr,body[data-lang="both"] .here .bl-mr,body[data-lang="both"] th .bl-mr,body[data-lang="both"] h2 .bl-mr{display:inline;margin:0}
+body[data-lang="both"] .crumb .bl-mr::before,body[data-lang="both"] .here .bl-mr::before,body[data-lang="both"] th .bl-mr::before{content:" / ";opacity:.6}
+body[data-lang="both"] h2 .bl-mr::before{content:" / ";opacity:.6}/*IDX-CSS*/
+.ovibar{height:6px;border-radius:3px;background:var(--accent-soft);margin:.5rem 0 .2rem;overflow:hidden}.ovibar i{display:block;height:100%;background:var(--accent);opacity:.75}/*BAR-CSS*/
+</style>
+</head>
+<body data-lang="both">
+<div class="wrap">
+<div class="apphead">
+  <a class="brand" href="index.html"><span>&#x0950;</span> Praśna Upaniṣad Study</a>
+  <div class="langset" role="group" aria-label="Language">
+    <button type="button" data-setlang="en">EN</button><button type="button" data-setlang="both" class="on">EN + मराठी</button><button type="button" data-setlang="mr">मराठी</button>
+  </div>
+</div>
+<div class="jayjay deva">॥ ॐ भद्रं कर्णेभिः शृणुयाम देवाः ॥</div>
+
+<h1>प्रश्नोपनिषत्</h1>
+<h2 class="catch" style="margin-top:0;border:0;padding:0"><span class="bl-en lang-en">Praśna Upaniṣad — Mantra by Mantra</span><span class="bl-mr lang-mr">प्रश्न उपनिषद — मंत्रानुसार</span></h2>
+<div class="lang-en"><div class="trans-label">English</div><p>The Upaniṣad of the six questions — 67 prose mantras of the Atharvaveda (Pippalāda school), in which six seekers, after a year of austerity, chastity and faith, put one question each to the sage Pippalāda: the origin of creatures, the powers of the body, the birth and rule of prāṇa, the secret of sleep and dream, the worlds won by Om, and the sixteen-parted puruṣa. A slow, mantra-by-mantra deep dive: Devanagari and IAST, sandhi-vigraha, anvaya, Śaṅkara&#x27;s bhāṣya in full, word-by-word grammar with usage examples, English and Marathi translations, spiritual meaning, and commentaries. The six praśnas are the text&#x27;s own divisions; mantras are cited by praśna and number (e.g. 3.7) throughout, in files numbered 1–67 in sequence.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>सहा प्रश्नांचे उपनिषद — अथर्ववेदाचे (पिप्पलाद शाखा) 67 गद्य मंत्र, ज्यांत सहा साधक, एक वर्ष तपस्या, ब्रह्मचर्य आणि श्रद्धा यांत घालवल्यावर, पिप्पलाद ऋषींना प्रत्येकी एक प्रश्न विचारतात: प्रजांचा उगम, शरीराच्या शक्ती, प्राणाचा जन्म आणि राज्य, झोप व स्वप्न यांचे रहस्य, ओंकाराने मिळणारे लोक, आणि षोडशकल पुरुष. संथ, मंत्रागणिक सखोल अभ्यास: देवनागरी आणि IAST, संधी-विग्रह, अन्वय, शंकराचार्यांचे संपूर्ण भाष्य, वापराच्या उदाहरणांसह प्रत्येक शब्दाचे व्याकरण, इंग्रजी आणि मराठी भाषांतरे, आध्यात्मिक अर्थ आणि टीका. सहा प्रश्न हे ग्रंथाचेच विभाग आहेत; सर्वत्र मंत्र प्रश्न व क्रमांकाने उद्धृत केले आहेत (उदा. 3.7), फायलींत 1–67 या क्रमाने.</p></div>
+<div class="verse-block">
+  <div class="trans-label">Śānti-mantra · शान्तिमन्त्रः</div>
+  <div class="deva verse-deva" style="font-size:1.25rem;line-height:2">ओं भद्रं कर्णेभिः शृणुयाम देवा भद्रं पश्येमाक्षिभिर्यजत्राः ।<br>स्थिरैरङ्गैस्तुष्टुवां सस्तनूभिर्व्यशेम देवहितं यदायुः ॥<br>ॐ शान्तिः शान्तिः शान्तिः ॥<br>स्वस्ति न इन्द्रो वृद्धश्रवाः स्वस्ति नः पूषा विश्ववेदाः ।<br>स्वस्ति नस्तार्क्ष्यो अरिष्टनेमिः स्वस्ति नो बृहस्पतिर्दधातु ॥<br>ॐ शान्तिः शान्तिः शान्तिः ॥</div>
+  <div class="verse-iast">oṁ bhadraṁ karṇebhiḥ śṛṇuyāma devā bhadraṁ paśyemākṣibhiryajatrāḥ |<br>sthirairaṅgaistuṣṭuvāṁ sastanūbhirvyaśema devahitaṁ yadāyuḥ ||<br>oṁ śāntiḥ śāntiḥ śāntiḥ ||<br>svasti na indro vṛddhaśravāḥ svasti naḥ pūṣā viśvavedāḥ |<br>svasti nastārkṣyo ariṣṭanemiḥ svasti no bṛhaspatirdadhātu ||<br>oṁ śāntiḥ śāntiḥ śāntiḥ ||</div>
+  <div class="verse-trans"><div class="lang-en"><div class="trans-label">English</div><p>O gods, may we hear what is auspicious with our ears; may we, who are fit for worship, see what is auspicious with our eyes. Praising you with steady limbs and firm bodies, may we enjoy the lifespan ordained by the gods. Oṁ — peace, peace, peace. May Indra of great fame grant us well-being; may Pūṣā, the all-knowing, grant us well-being. May Tārkṣya of unbroken rim grant us well-being; may Bṛhaspati grant us well-being. Oṁ — peace, peace, peace.</p></div><div class="lang-mr"><div class="trans-label">मराठी</div><p>हे देवानो, आम्ही कानांनी मंगलमय ऐकावे; यज्ञास पात्र अशा आम्ही डोळ्यांनी मंगलमय पाहावे. स्थिर अवयवांनी आणि दृढ शरीरांनी तुमची स्तुती करीत, देवांनी ठरविलेले आयुष्य आम्ही भोगावे. ॐ — शांती, शांती, शांती. महाप्रसिद्ध इंद्र आम्हांला स्वस्ति (कल्याण) देवो; सर्वज्ञ पूषा आम्हांला स्वस्ति देवो. अखण्डित नेमियुक्त तार्क्ष्य आम्हांला स्वस्ति देवो; बृहस्पति आम्हांला स्वस्ति देवो. ॐ — शांती, शांती, शांती.</p></div></div>
+</div>
+<a class="about-card" href="overview.html">
+  <h3><span class="bl-en lang-en">About this Upaniṣad →</span><span class="bl-mr lang-mr">या उपनिषदाविषयी →</span></h3>
+  <p style="margin:0"><span class="lang-en">Where it sits in the Veda (Atharvaveda, Pippalāda school — an independent dialogue, not a chapter of a Brāhmaṇa), its frame of a year of preparation, its six dialogues in one — six pupils, six questions, one teacher — why it is a core (mukhya) Upaniṣad, its plain prose form, its philosophy from creation to the partless puruṣa, and its commentaries, headed by Śaṅkara&#x27;s complete bhāṣya.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>हे उपनिषद वेदामध्ये कोठे आहे (अथर्ववेद, पिप्पलाद शाखा — ब्राह्मणाचा अध्याय नव्हे, स्वतंत्र संवाद), एका वर्षाच्या तयारीची त्याची चौकट, एकातच सहा संवाद — सहा शिष्य, सहा प्रश्न, एक गुरू — हे मुख्य उपनिषद का आहे, त्याचे साधे गद्यरूप, सृष्टीपासून निष्कल पुरुषापर्यंतचे त्याचे तत्त्वज्ञान, आणि शंकराचार्यांच्या संपूर्ण भाष्यापासून सुरू होणारी त्याची भाष्यपरंपरा.</span></p>
+</a>
+<div class="glance"><h3><span class="bl-en lang-en">At a glance</span><span class="bl-mr lang-mr">एका दृष्टिक्षेपात</span></h3><ul><li><span class="bl-en lang-en">6 sections and 67 pages, one for each mantra. The longest section is Praśna 1 (16 pages).</span><span class="bl-mr lang-mr">6 विभाग आणि 67 पाने. सर्वांत मोठा विभाग: प्रश्न 1 (16 पाने).</span></li></ul></div>
+<div class="glance"><h3><span class="bl-en lang-en">Where to start</span><span class="bl-mr lang-mr">कुठून सुरुवात करावी</span></h3><ul><li><a href="overview.html"><span class="bl-en lang-en">Overview</span><span class="bl-mr lang-mr">विहंगावलोकन</span></a>: <span class="bl-en lang-en">the text, its place in the Veda, its commentaries and how to read this library.</span><span class="bl-mr lang-mr">ग्रंथ, वेदातील त्याचे स्थान, भाष्ये आणि हे ग्रंथालय कसे वाचावे.</span></li><li><a href="prashna-01/index.html"><span class="bl-en lang-en">First section</span><span class="bl-mr lang-mr">पहिला विभाग</span></a>: <span class="bl-en lang-en">Praśna 1: The Origin of Creatures</span><span class="bl-mr lang-mr">प्रश्न 1: प्राण्यांचा उगम</span></li></ul></div>
+<h2 class="catch"><span class="bl-en lang-en">Praśnas</span><span class="bl-mr lang-mr">प्रश्न</span></h2>
+
+<a class="ch-card" href="prashna-01/index.html">
+  <h3><span class="bl-en lang-en">Praśna 1: The Origin of Creatures</span><span class="bl-mr lang-mr">प्रश्न 1: प्राण्यांचा उगम</span></h3>
+  <div class="deva">प्रथमः प्रश्नः</div>
+  <p class="meta">Kabandhī Kātyāyana&#x27;s question · mantras 1.1–1.16 &middot; Mantras 1.1–1.16 mantras</p>
+  <div class="ovibar" title="16 pages"><i style="width:100%"></i></div>
+  <p><span class="lang-en">Kabandhī asks the first and widest question — whence are all these creatures born? Pippalāda answers with Prajāpati&#x27;s austerity and the primal pair he produces: rayi, matter and food, and prāṇa, the life-breath — unfolded as sun and moon, year, month, fortnight, day and night, until creation narrows to food, seed and the individual creature.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>कबन्धी पहिला आणि सर्वांत व्यापक प्रश्न विचारतो — ही सर्व प्रजा कोणापासून जन्माला येते? पिप्पलाद प्रजापतीच्या तपश्चर्येने आणि त्याने निर्माण केलेल्या आदिम जोडीने उत्तर देतो: रयि — द्रव्य आणि अन्न, आणि प्राण — जीवनश्वास; ही जोडी सूर्य व चंद्र, वर्ष, महिना, पक्ष, दिवस व रात्र अशी विस्तारते, अखेर सृष्टी अन्न, बीज आणि व्यक्तिगत प्राणी यांपर्यंत संकुचित होते.</span></p>
+</a>
+<a class="ch-card" href="prashna-02/index.html">
+  <h3><span class="bl-en lang-en">Praśna 2: The Powers of the Body and the Chief Prāṇa</span><span class="bl-mr lang-mr">प्रश्न 2: शरीराच्या शक्ती आणि मुख्य प्राण</span></h3>
+  <div class="deva">द्वितीयः प्रश्नः</div>
+  <p class="meta">Bhārgava Vaidarbhi&#x27;s question · mantras 2.1–2.13 &middot; Mantras 2.1–2.13 mantras</p>
+  <div class="ovibar" title="13 pages"><i style="width:81%"></i></div>
+  <p><span class="lang-en">Bhārgava asks how many powers uphold this body, which of them manifest it, and which one is chief. The powers boast in turn — space, air, fire, water, earth, speech, mind, eye, ear — until prāṇa, threatening to depart, shows them that they stand only as he stands, like spokes in the hub of a wheel.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>भार्गव विचारतो: किती शक्ती (देव) हे शरीर धारण करतात, त्यांपैकी कोणत्या त्याला प्रकट करतात, आणि त्यांत श्रेष्ठ कोण? या शक्ती एकामागोमाग एक बढाई मारतात — आकाश, वायू, अग्नी, जल, पृथ्वी, वाक्, मन, नेत्र, श्रोत्र — पण मग प्राण, निघून जाण्याची धमकी देऊन, त्यांना दाखवून देतो की त्या केवळ तो उभा असेपर्यंतच उभ्या असतात — चाकाच्या नाभीत अरे विसावतात तशा.</span></p>
+</a>
+<a class="ch-card" href="prashna-03/index.html">
+  <h3><span class="bl-en lang-en">Praśna 3: Prāṇa — Birth, Entry, Division and Departure</span><span class="bl-mr lang-mr">प्रश्न 3: प्राण — जन्म, प्रवेश, विभाजन आणि निर्गमन</span></h3>
+  <div class="deva">तृतीयः प्रश्नः</div>
+  <p class="meta">Kausalya Āśvalāyana&#x27;s question · mantras 3.1–3.12 &middot; Mantras 3.1–3.12 mantras</p>
+  <div class="ovibar" title="12 pages"><i style="width:75%"></i></div>
+  <p><span class="lang-en">Āśvalāyana asks the most technical question of the six: whence is prāṇa born, how does it enter the body, how does it divide itself and abide, by what does it depart, and how does it hold the external world? The answer traces prāṇa from the Self, through its shadow-like entry, to the five breaths and the emperor&#x27;s rule over them.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>आश्वलायन सहांपैकी सर्वांत तांत्रिक प्रश्न विचारतो: प्राण कोणापासून जन्मतो, शरीरात कसा प्रवेश करतो, स्वतःचे विभाजन करून कसा वसतो, कोणत्या मार्गाने बाहेर पडतो, आणि बाह्य जगाला कसे धारण करतो? उत्तर प्राणाचा मागोवा आत्म्यापासून, त्याच्या छायेसारख्या प्रवेशातून, पाच प्राणांपर्यंत आणि त्यांच्यावरच्या सम्राटाच्या सत्तेपर्यंत घेतो.</span></p>
+</a>
+<a class="ch-card" href="prashna-04/index.html">
+  <h3><span class="bl-en lang-en">Praśna 4: Sleep, Dream and the Imperishable</span><span class="bl-mr lang-mr">प्रश्न 4: निद्रा, स्वप्न आणि अविनाशी</span></h3>
+  <div class="deva">चतुर्थः प्रश्नः</div>
+  <p class="meta">Sauryāyaṇī Gārgya&#x27;s question · mantras 4.1–4.11 &middot; Mantras 4.1–4.11 mantras</p>
+  <div class="ovibar" title="11 pages"><i style="width:69%"></i></div>
+  <p><span class="lang-en">Gārgya asks about the inner states: what sleeps in a person, what wakes, which power sees dreams, whose is the bliss of deep sleep, and in whom do all these finally rest? Pippalāda maps waking, dream and deep sleep onto the sun&#x27;s gathered rays, and rests everything in the imperishable ātman, the true seer.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>गार्ग्य अंतरिक अवस्थांविषयी विचारतो: माणसात काय झोपते, काय जागे असते, कोणती शक्ती स्वप्ने पाहते, गाढ निद्रेचा आनंद कोणाचा असतो, आणि हे सर्व अखेर कोणात विसावते? पिप्पलाद जागृती, स्वप्न आणि गाढ निद्रा यांचा आलेख सूर्याच्या आवरल्या गेलेल्या किरणांवर मांडतो, आणि सर्व काही अक्षर आत्म्यात, खऱ्या द्रष्ट्यात, विसावते.</span></p>
+</a>
+<a class="ch-card" href="prashna-05/index.html">
+  <h3><span class="bl-en lang-en">Praśna 5: Meditation on Om</span><span class="bl-mr lang-mr">प्रश्न 5: ओंकारावर ध्यान</span></h3>
+  <div class="deva">पञ्चमः प्रश्नः</div>
+  <p class="meta">Saibya Satyakāma&#x27;s question · mantras 5.1–5.7 &middot; Mantras 5.1–5.7 &middot; 7 mantras</p>
+  <div class="ovibar" title="7 pages"><i style="width:44%"></i></div>
+  <p><span class="lang-en">Satyakāma asks what world a man wins who meditates on Om until death. Pippalāda expounds the syllable by its measures: one mātrā wins the earth and the world of men; two win the mid-space and the moon&#x27;s world; three, rightly used together, win Brahmaloka — and beyond the measures stands the supreme, tranquil, undecaying puruṣa himself.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>सत्यकाम विचारतो: जो मनुष्य मरेपर्यंत ओंकाराचे ध्यान करतो तो कोणता लोक जिंकतो? पिप्पलाद त्या अक्षराचे प्रतिपादन त्याच्या मात्रांनुसार करतो: एक मात्रा पृथ्वी आणि मनुष्यलोक जिंकते; दोन मात्रा अंतरिक्ष आणि चंद्राचा लोक जिंकतात; तिन्ही, योग्य रीतीने एकत्र वापरल्या तर, ब्रह्मलोक जिंकतात — आणि मात्रांच्या पलीकडे स्वतः परम, शांत, अजर पुरुष उभा आहे.</span></p>
+</a>
+<a class="ch-card" href="prashna-06/index.html">
+  <h3><span class="bl-en lang-en">Praśna 6: The Sixteen Parts and the Partless Puruṣa</span><span class="bl-mr lang-mr">प्रश्न 6: सोळा कला आणि निष्कल पुरुष</span></h3>
+  <div class="deva">षष्ठः प्रश्नः</div>
+  <p class="meta">Sukeśa Bhāradvāja&#x27;s question · mantras 6.1–6.8 &middot; Mantras 6.1–6.8 &middot; 8 mantras</p>
+  <div class="ovibar" title="8 pages"><i style="width:50%"></i></div>
+  <p><span class="lang-en">Sukeśa asks the last question — where is the person of sixteen parts of whom he had heard from a prince? Pippalāda answers: he is here, within this very body. The sixteen kalās arise in him, seek him as rivers seek the sea, and at the end dissolve in him, name and form broken, as rivers lose name and form in the ocean — and the partless puruṣa is known.</span><span class="lang-mr pair-mr"><span class="trans-label">मराठी &middot; </span>सुकेशा शेवटचा प्रश्न विचारतो — एका राजपुत्राकडून त्याने ज्या सोळा कलांच्या पुरुषाविषयी ऐकले होते तो कोठे आहे? पिप्पलाद उत्तर देतो: तो येथे आहे, याच शरीराच्या अगदी आत. सोळा कला त्याच्यात उद्भवतात, नद्या समुद्राला शोधतात तशा त्याला शोधतात, आणि अखेरीस नद्या महासागरात नाव-रूप गमावतात तशा नाम-रूप भंग पावून त्या त्याच्यात विलीन होतात — आणि कलारहित पुरुष ज्ञात होतो.</span></p>
+</a>
+
+<div class="jayjay end deva">॥ ॐ भद्रं कर्णेभिः शृणुयाम देवाः ॥</div>
+<div class="footer"><span class="bl-en lang-en">Praśna Upaniṣad Study &middot; a local library &mdash; works offline, no internet needed.</span><span class="bl-mr lang-mr">प्रश्न उपनिषद अभ्यास &middot; स्थानिक ग्रंथालय &mdash; ऑफलाइन चालते, इंटरनेट लागत नाही.</span></div>
+</div>
+
+<script>
+(function(){
+  var LANG_KEY = 'prashna-lang';
+  function applyLang(l){
+    document.body.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for(var i = 0; i < btns.length; i++)
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-setlang') === l);
+    try { localStorage.setItem(LANG_KEY, l); } catch(e) {}
+  }
+  var initLang = 'both';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'both'; } catch(e) {}
+  applyLang(initLang);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-setlang]') : null;
+    if(b) applyLang(b.getAttribute('data-setlang'));
+  });
+})();
+</script>
+
+</body>
+</html>
