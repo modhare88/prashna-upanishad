@@ -127,6 +127,14 @@ body[data-lang="both"] .verse-link{flex-wrap:wrap;row-gap:.3rem}body[data-lang="
 body[data-lang="both"] .verse-link>span:last-child{flex:1 1 16rem}
 /*CSS-POLISH-2*/body[data-lang="both"] .bl-mr{display:block;margin-top:.12em}/*CSS-BLOCK*/body[data-lang="both"] .brand .bl-mr,body[data-lang="both"] .crumb .bl-mr,body[data-lang="both"] .here .bl-mr{display:inline;margin:0}
 body[data-lang="both"] .brand .bl-mr::before,body[data-lang="both"] .crumb .bl-mr::before,body[data-lang="both"] .here .bl-mr::before{content:" / ";opacity:.6}/*BR-CSS*/
+
+/* verse-labels */
+.pillrow{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;justify-content:inherit;margin:0 0 .8rem}
+.pillrow .speaker,.pillrow .chandas{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:.25rem 1rem;font-size:.95rem;line-height:1.5;margin:0}
+.pillrow .lang-mr,.pillrow .lang-en{display:inline;margin:0;font-size:inherit;color:inherit}
+body[data-lang="en"] .pillrow .lang-mr{display:none}
+body[data-lang="mr"] .pillrow .lang-en{display:none}
+body[data-lang="en"] .pillrow .lang-sep,body[data-lang="mr"] .pillrow .lang-sep{display:none}
 </style>
 </head>
 <body data-lang="both">
@@ -147,6 +155,7 @@ body[data-lang="both"] .brand .bl-mr::before,body[data-lang="both"] .crumb .bl-m
 <h1><span class="bl-en lang-en">Mantra 1.10</span><span class="bl-mr lang-mr">मंत्र 1.10</span></h1>
 <p class="meta"><span class="bl-en lang-en">Praśna 1: The Origin of Creatures · प्रथमः प्रश्नः · Mantra 10 of 67</span><span class="bl-mr lang-mr">प्रश्न 1: प्राण्यांचा उगम · प्रथमः प्रश्नः · मंत्र 10 / 67</span></p>
 <p class="chandas"><span class="bl-en lang-en">Form · gadya (prose)</span><span class="bl-mr lang-mr">रूप · गद्य</span></p>
+<div class="pillrow"><span class="speaker"><span class="lang-mr"><span class="deva">पिप्पलादः</span> &rarr; <span class="deva">कबन्धी कात्यायनः</span></span><span class="lang-sep"> &middot; </span><span class="lang-en">Pippalāda &rarr; Kabandhī Kātyāyana</span></span></div>
 
 <div class="verse-block">
   <div class="deva verse-deva">अथोत्तरेण तपसा ब्रह्मचर्येण श्रद्धया विद्ययात्मानमन्विष्यादित्यमभिजयन्ते । एतद्वै प्राणानामायतनमेतदमृतमेतत्परायणम् । एतस्मान्न पुनरावर्तन्त इति । एष निरोधः । तदेष श्लोकः ॥ १.१० ॥</div>
